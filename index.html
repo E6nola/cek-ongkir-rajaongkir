@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Ongkir Multi-Kurir — RajaOngkir Live Demo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e3a8a'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>RO</text></svg>">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RO</div>
+        <div>
+          <div class="brand-title">Komparator Ongkir Domestik <span class="badge-demo">Live Demo</span></div>
+          <div class="brand-sub">Simulasi Multi-Kurir &amp; Kalkulator Volumetrik · Mirroring PHP cURL (<code>ongkir1web.php</code>)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btnResetDemo">Reset Riwayat</button>
+        <button type="button" class="btn btn-primary" id="btnPrintSummary">Cetak Ringkasan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell no-print">
+    <div class="layout-grid">
+      <!-- Left Column: Shipping Calculator Form -->
+      <section class="panel form-panel" aria-label="Parameter Pengiriman">
+        <div class="panel-head">
+          <h2>Parameter Pengiriman</h2>
+          <p class="panel-desc">Hitung tarif berdasarkan zona kota, berat aktual, dan dimensi paket</p>
+        </div>
+
+        <form id="shippingForm" class="shipping-form">
+          <div class="route-box">
+            <div class="field">
+              <label for="originCity">Kota Asal</label>
+              <select id="originCity" required></select>
+            </div>
+            <button type="button" class="swap-btn" id="btnSwapCities" title="Tukar kota asal dan tujuan" aria-label="Tukar kota asal dan tujuan">&#8645;</button>
+            <div class="field">
+              <label for="destCity">Kota Tujuan</label>
+              <select id="destCity" required></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="actualWeight">Berat Aktual (gram)</label>
+            <input type="number" id="actualWeight" min="100" step="100" value="1200" required>
+          </div>
+
+          <div class="vol-section">
+            <div class="vol-head">
+              <span>Kalkulator Berat Volumetrik</span>
+              <span class="mono">(P &times; L &times; T) / 6000</span>
+            </div>
+            <div class="dim-grid">
+              <div class="field">
+                <label for="dimL">Panjang (cm)</label>
+                <input type="number" id="dimL" min="0" value="30">
+              </div>
+              <div class="field">
+                <label for="dimW">Lebar (cm)</label>
+                <input type="number" id="dimW" min="0" value="20">
+              </div>
+              <div class="field">
+                <label for="dimH">Tinggi (cm)</label>
+                <input type="number" id="dimH" min="0" value="15">
+              </div>
+            </div>
+          </div>
+
+          <div class="weight-summary" id="weightSummary">
+            <div>
+              <span class="ws-label">Aktual</span>
+              <strong id="wsActual">1.200 g</strong>
+            </div>
+            <div>
+              <span class="ws-label">Volumetrik</span>
+              <strong id="wsVol">1.500 g</strong>
+            </div>
+            <div class="ws-highlight">
+              <span class="ws-label">Ditagih (Chargeable)</span>
+              <strong id="wsChargeable">2 kg</strong>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="courierFilter">Filter Kurir</label>
+            <select id="courierFilter">
+              <option value="all">Semua Kurir (JNE, POS, TIKI, SiCepat, J&amp;T)</option>
+              <option value="JNE">JNE (REG / YES / OKE)</option>
+              <option value="POS">POS Indonesia</option>
+              <option value="TIKI">TIKI</option>
+              <option value="SiCepat">SiCepat</option>
+              <option value="J&T">J&amp;T Express</option>
+            </select>
+          </div>
+
+          <div class="form-cta-row">
+            <button type="submit" class="btn btn-primary btn-full">Bandingkan Tarif Ongkir</button>
+            <button type="button" class="btn btn-secondary" id="btnSaveHistory">Simpan Rute</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Comparison Results & History -->
+      <section class="results-col">
+        <div class="panel">
+          <div class="results-head">
+            <div>
+              <h2 id="routeTitle">Semarang &rarr; Jakarta Barat</h2>
+              <p class="panel-desc" id="routeMeta">Jarak zona ~440 km · Berat tagih 2 kg</p>
+            </div>
+            <div class="sort-pills" role="group" aria-label="Urutkan tarif">
+              <button type="button" class="pill active" data-sort="cheapest">Termurah</button>
+              <button type="button" class="pill" data-sort="fastest">Tercepat</button>
+            </div>
+          </div>
+
+          <div class="rate-cards" id="rateCards"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head-inline">
+            <div>
+              <h2>Riwayat Perbandingan Tersimpan</h2>
+              <p class="panel-desc">Klik riwayat untuk memuat ulang rute &amp; bobot paket</p>
+            </div>
+            <span class="mono" id="historyCount">0 rute</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <span>Arsitektur Asli: PHP cURL REST Client ke RajaOngkir / Komerce API (<code>ongkir1web.php</code>)</span>
+      <span>Riwayat rute tersimpan lokal di <code>localStorage</code></span>
+    </div>
+  </footer>
+
+  <!-- Printable Shipping Estimate Modal -->
+  <div class="modal-backdrop" id="estimateModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="estimateModalTitle">
+      <div class="modal-head no-print">
+        <h3 id="estimateModalTitle">Estimasi Biaya Pengiriman</h3>
+        <button type="button" class="icon-close" id="btnCloseEstimate" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="estimatePrintArea">
+        <div class="sheet-header">
+          <div class="sheet-brand">ESTIMASI ONGKOS KIRIM DOMESTIK</div>
+          <div class="sheet-sub" id="sheetDate"></div>
+        </div>
+        <div class="sheet-grid" id="sheetContent"></div>
+      </div>
+      <div class="modal-actions modal-foot no-print">
+        <button type="button" class="btn btn-secondary" id="btnCancelEstimate">Tutup</button>
+        <button type="button" class="btn btn-primary" id="btnTriggerPrint">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="demo.js"></script>
+</body>
+</html>
