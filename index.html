@@ -3,169 +3,346 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cek Ongkir Multi-Kurir — RajaOngkir Live Demo</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231e3a8a'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>RO</text></svg>">
+  <title>Cek Ongkir Domestik | Komparator Multi-Kurir RajaOngkir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><circle cx='16' cy='16' r='8' fill='%23F8D028'/></svg>">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Lompat ke konten utama</a>
+
   <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">RO</div>
-        <div>
-          <div class="brand-title">Komparator Ongkir Domestik <span class="badge-demo">Live Demo</span></div>
-          <div class="brand-sub">Simulasi Multi-Kurir &amp; Kalkulator Volumetrik · Mirroring PHP cURL (<code>ongkir1web.php</code>)</div>
-        </div>
-      </div>
+    <div class="topbar-inner">
+      <a class="wordmark" href="#mainContent" aria-label="RajaOngkir Komparator Tarif">
+        RAJA<span class="wordmark-solar-o" aria-hidden="true"></span><span class="sr-only">O</span>NGKIR
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="#section-tarif">Tarif Kurir</a>
+        <a class="nav-link" href="#section-riwayat">Riwayat Rute</a>
+        <a class="nav-link" href="#section-estimator">Estimator</a>
+      </nav>
+
       <div class="topbar-actions">
-        <button type="button" class="btn btn-secondary" id="btnResetDemo">Reset Riwayat</button>
-        <button type="button" class="btn btn-primary" id="btnPrintSummary">Cetak Ringkasan</button>
+        <button type="button" class="sn-btn sn-btn--ghost" id="btnResetDemo">
+          <span class="btn-label-full">Reset Riwayat</span>
+          <span class="btn-label-short">Reset</span>
+        </button>
+        <button type="button" class="sn-btn sn-btn--ink" id="btnPrintSummary">
+          <svg class="sn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 9V3h12v6"/>
+            <path d="M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/>
+            <rect x="6" y="14" width="12" height="7"/>
+          </svg>
+          <span class="btn-label-full">Cetak Ringkasan</span>
+          <span class="btn-label-short">Cetak</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container main-shell no-print">
-    <div class="layout-grid">
-      <!-- Left Column: Shipping Calculator Form -->
-      <section class="panel form-panel" aria-label="Parameter Pengiriman">
-        <div class="panel-head">
-          <h2>Parameter Pengiriman</h2>
-          <p class="panel-desc">Hitung tarif berdasarkan zona kota, berat aktual, dan dimensi paket</p>
+  <main id="mainContent" class="workspace-shell no-print">
+    <!-- Left 61.8%: Daylight Logistics Tariff Broadsheet -->
+    <section class="broadsheet-col" data-surface="light" aria-label="Papan perbandingan tarif pengiriman">
+      <div class="broadsheet-header">
+        <h1 class="route-headline" id="routeTitle">
+          <span id="routeOriginLabel">Semarang</span>
+          <span class="route-headline-arrow" aria-hidden="true">
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+              <line x1="1" y1="8" x2="24" y2="8"/>
+              <polyline points="17 2 24 8 17 14"/>
+            </svg>
+          </span>
+          <span id="routeDestLabel">Jakarta Barat</span>
+        </h1>
+        <p class="route-meta" id="routeMeta">Jawa Tengah ke DKI Jakarta · Jarak zona ~440 km · Berat tagih 2 kg</p>
+      </div>
+
+      <!-- Monumental Best-Rate Broadsheet Hero -->
+      <div class="hero-rate-band">
+        <div class="hero-margin-spine" aria-hidden="true">
+          <span class="sn-vertical-rl">TARIF TERBAIK</span>
         </div>
 
-        <form id="shippingForm" class="shipping-form">
-          <div class="route-box">
-            <div class="field">
-              <label for="originCity">Kota Asal</label>
-              <select id="originCity" required></select>
+        <div class="hero-rate-body">
+          <div class="hero-monument-row">
+            <div class="hero-figure-wrap">
+              <p class="hero-price" id="heroBestPrice">Rp 26.000</p>
+              <p class="hero-service-caption" id="heroBestCaption">SICEPAT HALU · HARGA MULAI LIMA RIBU</p>
             </div>
-            <button type="button" class="swap-btn" id="btnSwapCities" title="Tukar kota asal dan tujuan" aria-label="Tukar kota asal dan tujuan">&#8645;</button>
-            <div class="field">
-              <label for="destCity">Kota Tujuan</label>
-              <select id="destCity" required></select>
+            <div class="hero-vertical-tag" aria-label="Ringkasan kurir dan estimasi terbaik">
+              <span class="sn-vertical-rl" id="heroVerticalTag">SICEPAT · 3-4 HARI</span>
             </div>
           </div>
 
-          <div class="field">
-            <label for="actualWeight">Berat Aktual (gram)</label>
-            <input type="number" id="actualWeight" min="100" step="100" value="1200" required>
+          <div class="broadsheet-metrics" aria-label="Ringkasan metrik rute">
+            <div class="metric-cell">
+              <span class="metric-label">Tarif Tercepat</span>
+              <span class="metric-value" id="metricFastestPrice">Rp 52.000</span>
+              <span class="metric-sub" id="metricFastestSub">1 hari · POS Nextday</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Rentang Tarif</span>
+              <span class="metric-value" id="metricSpread">Rp 26K - 64K</span>
+              <span class="metric-sub" id="metricCountSub">13 layanan tersedia</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Bobot Tagih</span>
+              <span class="metric-value" id="metricChargeable">2 kg</span>
+              <span class="metric-sub" id="metricWeightBasis">Volumetrik 1.500 g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swiss Proportional Composition Band (Tier Distribution) -->
+      <section class="composition-section" aria-label="Komposisi kelas layanan kurir">
+        <div class="composition-head">
+          <h2 class="composition-title">Komposisi Kelas Layanan</h2>
+          <span class="composition-meta" id="compositionMeta">13 layanan aktif</span>
+        </div>
+        <div class="proportional-tape" id="proportionalTape" role="img" aria-label="Distribusi layanan ekonomis, reguler, dan ekspres"></div>
+        <ul class="composition-legend" id="compositionLegend"></ul>
+      </section>
+
+      <!-- Courier Comparison Ledger -->
+      <section class="ledger-section" id="section-tarif" aria-labelledby="ledgerHeading">
+        <div class="ledger-head-row">
+          <h2 class="section-heading" id="ledgerHeading">Perbandingan Layanan Kurir</h2>
+          <span class="ledger-status-line" id="ledgerStatus" role="status" aria-live="polite">13 layanan diurutkan termurah</span>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="courier-discs" id="courierDiscs" role="group" aria-label="Filter kurir">
+            <button type="button" class="courier-disc is-active" data-courier="all" aria-pressed="true">SEMUA</button>
+            <button type="button" class="courier-disc" data-courier="JNE" aria-pressed="false">JNE</button>
+            <button type="button" class="courier-disc" data-courier="TIKI" aria-pressed="false">TIKI</button>
+            <button type="button" class="courier-disc" data-courier="POS" aria-pressed="false">POS</button>
+            <button type="button" class="courier-disc" data-courier="SiCepat" aria-pressed="false">SICEPAT</button>
+            <button type="button" class="courier-disc" data-courier="J&T" aria-pressed="false">J&amp;T</button>
           </div>
 
-          <div class="vol-section">
+          <div class="sort-tabs" role="tablist" aria-label="Urutkan daftar tarif">
+            <button type="button" class="sort-tab is-active" role="tab" aria-selected="true" data-sort="cheapest">Termurah</button>
+            <button type="button" class="sort-tab" role="tab" aria-selected="false" data-sort="fastest">Tercepat</button>
+          </div>
+        </div>
+
+        <ol class="rate-ledger" id="rateCards" aria-label="Daftar tarif multi-kurir"></ol>
+      </section>
+
+      <!-- Saved Shipping Route History -->
+      <section class="history-section" id="section-riwayat" aria-labelledby="historyHeading">
+        <div class="history-head">
+          <h2 class="section-heading" id="historyHeading">Riwayat Perbandingan Rute</h2>
+          <span class="ledger-status-line" id="historyCount">2 rute tersimpan</span>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+    </section>
+
+    <!-- Right 38.2%: Tri-Band Shipment Estimator (White -> Ink Black -> Sunburst Yellow) -->
+    <aside class="estimator-col" id="section-estimator" aria-label="Estimator pengiriman dan rincian tarif">
+      <!-- Band 1: Pure White Architectural Underline Form -->
+      <div class="estimator-form-band">
+        <div class="estimator-head">
+          <h2 class="section-heading">Estimator Pengiriman</h2>
+          <button type="button" class="sn-btn sn-btn--ghost" id="btnSaveHistory">
+            <svg class="sn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Simpan Rute</span>
+          </button>
+        </div>
+
+        <div id="formErrorSummary" class="form-error-summary" role="alert" tabindex="-1" hidden>
+          <p class="form-error-title">Periksa kembali parameter pengiriman</p>
+          <ul class="form-error-list" id="formErrorList"></ul>
+        </div>
+
+        <form id="shippingForm" class="shipping-form" novalidate>
+          <div class="route-group">
+            <div class="route-pair">
+              <div class="field">
+                <label for="originProvince">Provinsi Asal</label>
+                <select id="originProvince" class="sn-underline-control"></select>
+              </div>
+              <div class="field">
+                <label for="originCity">Kota Asal</label>
+                <select id="originCity" class="sn-underline-control" required></select>
+              </div>
+            </div>
+
+            <div class="route-swap-row">
+              <span class="route-swap-rule" aria-hidden="true"></span>
+              <button type="button" class="swap-circle-btn" id="btnSwapCities" title="Tukar kota asal dan tujuan" aria-label="Tukar kota asal dan tujuan">
+                <svg class="sn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                  <path d="M7 4v16"/>
+                  <polyline points="3 8 7 4 11 8"/>
+                  <path d="M17 20V4"/>
+                  <polyline points="13 16 17 20 21 16"/>
+                </svg>
+              </button>
+              <span class="route-swap-rule" aria-hidden="true"></span>
+            </div>
+
+            <div class="route-pair">
+              <div class="field">
+                <label for="destProvince">Provinsi Tujuan</label>
+                <select id="destProvince" class="sn-underline-control"></select>
+              </div>
+              <div class="field">
+                <label for="destCity">Kota Tujuan</label>
+                <select id="destCity" class="sn-underline-control" required></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="weight-courier-pair">
+            <div class="field">
+              <label for="actualWeight">Berat Aktual (gram)</label>
+              <input type="number" id="actualWeight" class="sn-underline-control" min="100" max="500000" step="100" value="1200" inputmode="numeric" aria-describedby="errActualWeight" required>
+              <p class="field-error" id="errActualWeight" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="courierFilter">Kurir</label>
+              <select id="courierFilter" class="sn-underline-control">
+                <option value="all">Semua Kurir (5)</option>
+                <option value="JNE">JNE (OKE / REG / YES)</option>
+                <option value="TIKI">TIKI (ECO / REG / ONS)</option>
+                <option value="POS">POS Indonesia</option>
+                <option value="SiCepat">SiCepat</option>
+                <option value="J&T">J&amp;T Express</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="weight-presets" role="group" aria-label="Preset berat paket">
+            <button type="button" class="weight-disc" data-weight="500">500 g</button>
+            <button type="button" class="weight-disc" data-weight="1000">1 kg</button>
+            <button type="button" class="weight-disc" data-weight="2000">2 kg</button>
+            <button type="button" class="weight-disc" data-weight="5000">5 kg</button>
+          </div>
+
+          <div class="vol-block">
             <div class="vol-head">
-              <span>Kalkulator Berat Volumetrik</span>
-              <span class="mono">(P &times; L &times; T) / 6000</span>
+              <span class="vol-title">Volumetrik</span>
+              <span class="vol-formula">(P &times; L &times; T) / 6000</span>
             </div>
             <div class="dim-grid">
               <div class="field">
                 <label for="dimL">Panjang (cm)</label>
-                <input type="number" id="dimL" min="0" value="30">
+                <input type="number" id="dimL" class="sn-underline-control" min="0" max="300" value="30" inputmode="numeric" aria-describedby="errDims">
               </div>
               <div class="field">
                 <label for="dimW">Lebar (cm)</label>
-                <input type="number" id="dimW" min="0" value="20">
+                <input type="number" id="dimW" class="sn-underline-control" min="0" max="300" value="20" inputmode="numeric" aria-describedby="errDims">
               </div>
               <div class="field">
                 <label for="dimH">Tinggi (cm)</label>
-                <input type="number" id="dimH" min="0" value="15">
+                <input type="number" id="dimH" class="sn-underline-control" min="0" max="300" value="15" inputmode="numeric" aria-describedby="errDims">
+              </div>
+            </div>
+            <p class="field-error" id="errDims" hidden></p>
+
+            <div class="weight-readout" id="weightSummary">
+              <div>
+                <span class="wr-label">Aktual</span>
+                <span class="wr-val" id="wsActual">1.200 g</span>
+              </div>
+              <div>
+                <span class="wr-label">Volumetrik</span>
+                <span class="wr-val" id="wsVol">1.500 g</span>
+              </div>
+              <div>
+                <span class="wr-label">Ditagih</span>
+                <span class="wr-val" id="wsChargeable">2 kg</span>
               </div>
             </div>
           </div>
-
-          <div class="weight-summary" id="weightSummary">
-            <div>
-              <span class="ws-label">Aktual</span>
-              <strong id="wsActual">1.200 g</strong>
-            </div>
-            <div>
-              <span class="ws-label">Volumetrik</span>
-              <strong id="wsVol">1.500 g</strong>
-            </div>
-            <div class="ws-highlight">
-              <span class="ws-label">Ditagih (Chargeable)</span>
-              <strong id="wsChargeable">2 kg</strong>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="courierFilter">Filter Kurir</label>
-            <select id="courierFilter">
-              <option value="all">Semua Kurir (JNE, POS, TIKI, SiCepat, J&amp;T)</option>
-              <option value="JNE">JNE (REG / YES / OKE)</option>
-              <option value="POS">POS Indonesia</option>
-              <option value="TIKI">TIKI</option>
-              <option value="SiCepat">SiCepat</option>
-              <option value="J&T">J&amp;T Express</option>
-            </select>
-          </div>
-
-          <div class="form-cta-row">
-            <button type="submit" class="btn btn-primary btn-full">Bandingkan Tarif Ongkir</button>
-            <button type="button" class="btn btn-secondary" id="btnSaveHistory">Simpan Rute</button>
-          </div>
         </form>
-      </section>
+      </div>
 
-      <!-- Right Column: Comparison Results & History -->
-      <section class="results-col">
-        <div class="panel">
-          <div class="results-head">
-            <div>
-              <h2 id="routeTitle">Semarang &rarr; Jakarta Barat</h2>
-              <p class="panel-desc" id="routeMeta">Jarak zona ~440 km · Berat tagih 2 kg</p>
-            </div>
-            <div class="sort-pills" role="group" aria-label="Urutkan tarif">
-              <button type="button" class="pill active" data-sort="cheapest">Termurah</button>
-              <button type="button" class="pill" data-sort="fastest">Tercepat</button>
-            </div>
-          </div>
-
-          <div class="rate-cards" id="rateCards"></div>
+      <!-- Band 2: Ink Black [24,24,0,0] Selected Tariff & Weight Breakdown -->
+      <div class="triband-summary" data-surface="noir" aria-label="Rincian tarif dan berat terpilih">
+        <div class="triband-summary-head">
+          <h3 class="triband-service-name" id="tbServiceName">SiCepat HALU</h3>
+          <span class="triband-courier-badge" id="tbCourierBadge">SICEPAT</span>
         </div>
 
-        <div class="panel">
-          <div class="panel-head-inline">
-            <div>
-              <h2>Riwayat Perbandingan Tersimpan</h2>
-              <p class="panel-desc">Klik riwayat untuk memuat ulang rute &amp; bobot paket</p>
-            </div>
-            <span class="mono" id="historyCount">0 rute</span>
-          </div>
-          <div class="history-list" id="historyList"></div>
+        <ul class="triband-rows">
+          <li class="triband-row">
+            <span class="triband-key">Rute &amp; Zona</span>
+            <span class="triband-val" id="tbRoute">Semarang ke Jakarta Barat · ~415 km</span>
+          </li>
+          <li class="triband-row">
+            <span class="triband-key">Berat Tagih</span>
+            <span class="triband-val" id="tbChargeable">2 kg (Volumetrik 1.500 g)</span>
+          </li>
+          <li class="triband-row">
+            <span class="triband-key">Tarif &amp; ETD</span>
+            <span class="triband-val" id="tbRateEtd">Rp 12.500/kg · 3-4 hari</span>
+          </li>
+        </ul>
+
+        <div class="triband-total-row">
+          <span class="triband-total-label">Estimasi Total</span>
+          <span class="triband-total-value" id="tbTotal">Rp 25.000</span>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <!-- Band 3: Full-Width Sunburst Yellow HITUNG ONGKIR CTA -->
+      <button type="submit" form="shippingForm" class="triband-cta" id="btnComputeRates">
+        <span>Hitung Ongkir</span>
+        <svg class="sn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"/>
+          <polyline points="8 7 17 7 17 16"/>
+        </svg>
+      </button>
+    </aside>
   </main>
 
-  <footer class="footer no-print">
-    <div class="container footer-inner">
-      <span>Arsitektur Asli: PHP cURL REST Client ke RajaOngkir / Komerce API (<code>ongkir1web.php</code>)</span>
-      <span>Riwayat rute tersimpan lokal di <code>localStorage</code></span>
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <span class="footer-id">Muhammad Sultan Hafidz Herawan · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS</span>
+      <span>PHP cURL REST Client: <span class="footer-code">ongkir1web.php</span> (RajaOngkir / Komerce API) · Riwayat tersimpan di localStorage</span>
     </div>
   </footer>
 
-  <!-- Printable Shipping Estimate Modal -->
+  <!-- Printable Shipping Estimate Dialog -->
   <div class="modal-backdrop" id="estimateModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="estimateModalTitle">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="estimateModalTitle">
       <div class="modal-head no-print">
-        <h3 id="estimateModalTitle">Estimasi Biaya Pengiriman</h3>
-        <button type="button" class="icon-close" id="btnCloseEstimate" aria-label="Tutup">&times;</button>
+        <h2 id="estimateModalTitle">Lembar Estimasi Pengiriman</h2>
+        <button type="button" class="modal-close-btn" id="btnCloseEstimate" aria-label="Tutup lembar estimasi">
+          <svg class="sn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"/>
+            <line x1="19" y1="5" x2="5" y2="19"/>
+          </svg>
+        </button>
       </div>
       <div class="modal-body" id="estimatePrintArea">
         <div class="sheet-header">
           <div class="sheet-brand">ESTIMASI ONGKOS KIRIM DOMESTIK</div>
-          <div class="sheet-sub" id="sheetDate"></div>
+          <div class="sheet-date" id="sheetDate"></div>
         </div>
-        <div class="sheet-grid" id="sheetContent"></div>
+        <div class="sheet-rows" id="sheetContent"></div>
       </div>
-      <div class="modal-actions modal-foot no-print">
-        <button type="button" class="btn btn-secondary" id="btnCancelEstimate">Tutup</button>
-        <button type="button" class="btn btn-primary" id="btnTriggerPrint">Cetak / Simpan PDF</button>
+      <div class="modal-foot no-print">
+        <button type="button" class="sn-btn" id="btnCancelEstimate">Tutup</button>
+        <button type="button" class="sn-btn sn-btn--ink" id="btnTriggerPrint">Cetak / Simpan PDF</button>
       </div>
     </div>
   </div>
 
-  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
 
   <script src="demo.js"></script>
 </body>
