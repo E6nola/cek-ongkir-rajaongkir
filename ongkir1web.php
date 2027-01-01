@@ -38,11 +38,11 @@ $couriers = [
     <title>Cek Ongkir RajaOngkir | PHP Komerce API Client</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --sn-solar: #F8D028;
-            --sn-solar-ring: #F8B828;
+            --sn-solar: #1D1D1F;
+            --sn-solar-ring: #1D1D1F;
             --sn-white: #FFFFFF;
             --sn-ink: #0A0A0A;
             --sn-stone: #DFE1DD;
@@ -52,8 +52,8 @@ $couriers = [
             --sn-dark-border: #262626;
             --sn-dark-muted: #9A9C96;
             --sn-destructive-light: #C81E1E;
-            --font-display: "Bodoni Moda", "Didot", Georgia, serif;
-            --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+            --font-display: "Newsreader", "Didot", Georgia, serif;
+            --font-ui: "Plus Jakarta Sans", "Futura", system-ui, -apple-system, sans-serif;
             --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
